@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap');
+
+:root {
+  --deep-navy:#000428; --ocean-blue:#004e92; --ice-cyan:#a8edea;
+  --frost-white:#e0f7fa; --crystal-blue:#29b6f6; --nokk-teal:#00bcd4;
+  --rim-light:#80deea; --void:#030812;
+  --font-display:'Cinzel',serif; --font-body:'Cormorant Garamond',serif;
+  --z-ui:10; --z-cursor:9999;
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; cursor:none !important; }
+
+/* NO overflow on html/body — kills position:sticky */
+html { width:100%; background:#030812; }
+body { width:100%; background:#030812; min-height:100vh; }
+#root { width:100%; }
+
+canvas { display:block; cursor:none !important; }
+a,button,input,select,textarea,[role="button"] { cursor:none !important; }
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-track { background:#030812; }
+::-webkit-scrollbar-thumb { background:linear-gradient(to bottom,#60c8ff,#004e92); border-radius:2px; }
+* { scrollbar-width:thin; scrollbar-color:#60c8ff #030812; }

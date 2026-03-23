@@ -1,0 +1,208 @@
+/* ProjectsSection.module.css */
+
+/* ── Outer scroll runway ───────────────────────────────────── */
+.outer {
+  position: relative;
+  width: 100%;
+  /* height set dynamically based on project count */
+  height: 700vh;
+  background: #020812;
+}
+
+/* ── Fixed panel ───────────────────────────────────────────── */
+.panel {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100vh;
+  overflow: hidden;
+  z-index: 100;
+}
+
+/* ── Canvas ────────────────────────────────────────────────── */
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+}
+
+/* ── Section label ─────────────────────────────────────────── */
+.sectionLabel {
+  position: absolute;
+  top: clamp(1.4rem, 3vh, 2.2rem);
+  left: clamp(1.4rem, 3vw, 2.8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  pointer-events: none;
+  z-index: 20;
+}
+.labelEyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.60rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(165, 243, 252, 0.65);
+}
+.labelTitle {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.3rem, 2.8vw, 2.0rem);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(130deg, #fff 0%, #bae6fd 30%, #7dd3fc 60%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 14px rgba(125, 211, 252, 0.70));
+}
+.labelSub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-style: italic;
+  color: rgba(165, 243, 252, 0.45);
+}
+
+/* ── Globe counter (right side) ────────────────────────────── */
+.globeCounter {
+  position: absolute;
+  right: clamp(1.4rem, 3vw, 2.8rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  pointer-events: none;
+  z-index: 20;
+}
+.globeDot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  border: 1px solid rgba(165, 243, 252, 0.35);
+  background: rgba(165, 243, 252, 0.15);
+  transition: all 0.35s ease;
+  box-shadow: 0 0 4px rgba(80, 200, 255, 0.20);
+}
+.globeDotActive {
+  background: rgba(165, 243, 252, 0.90);
+  border-color: rgba(165, 243, 252, 0.90);
+  transform: scale(1.7);
+  box-shadow: 0 0 10px rgba(165, 243, 252, 0.70);
+}
+
+/* ── Project counter label ─────────────────────────────────── */
+.projectLabel {
+  position: absolute;
+  bottom: clamp(3.5rem, 6vh, 5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  font-style: italic;
+  color: rgba(165, 243, 252, 0.50);
+  pointer-events: none;
+  z-index: 20;
+  white-space: nowrap;
+  animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(6px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ── Thaw indicator ────────────────────────────────────────── */
+.thawIndicator {
+  position: absolute;
+  bottom: clamp(1.2rem, 2.5vh, 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  pointer-events: none;
+  z-index: 20;
+  animation: breathe 3s ease-in-out infinite;
+}
+@keyframes breathe { 0%,100%{opacity:0.25;} 50%{opacity:0.80;} }
+.thawDot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #A5F3FC;
+  box-shadow: 0 0 8px #A5F3FC, 0 0 18px rgba(80,200,255,0.4);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.8);opacity:0.6;} }
+.thawText {
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: rgba(165, 243, 252, 0.80);
+  text-shadow: 0 0 10px rgba(80,200,255,0.55);
+}
+
+/* ── Scroll hint ───────────────────────────────────────────── */
+.scrollHint {
+  position: absolute;
+  bottom: clamp(1rem, 2vh, 1.8rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: none;
+  z-index: 20;
+  animation: breathe 3.5s ease-in-out infinite;
+}
+.scrollHint span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.56rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(165, 243, 252, 0.60);
+}
+.scrollLine {
+  width: 1px; height: 28px;
+  background: linear-gradient(to bottom, rgba(165,243,252,0.75), transparent);
+  animation: dropLine 2s ease-in-out infinite;
+}
+@keyframes dropLine {
+  0%   { transform: scaleY(0); transform-origin: top;    opacity: 1; }
+  55%  { transform: scaleY(1); transform-origin: top;    opacity: 1; }
+  100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+}
+
+/* ── Focused project title overlay ────────────────────────── */
+.focusTitle {
+  position: absolute;
+  top: clamp(1.4rem, 3vh, 2.2rem);
+  right: clamp(1.4rem, 3vw, 2.8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  pointer-events: none;
+  z-index: 20;
+  animation: fadeIn 0.4s ease;
+}
+.focusTitleLabel {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-style: italic;
+  color: rgba(165, 243, 252, 0.55);
+}
+.focusTitleName {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.8rem, 1.8vw, 1.2rem);
+  font-weight: 300;
+  letter-spacing: 0.10em;
+  color: rgba(224, 242, 254, 0.92);
+  text-shadow: 0 0 16px rgba(125,211,252,0.55);
+}

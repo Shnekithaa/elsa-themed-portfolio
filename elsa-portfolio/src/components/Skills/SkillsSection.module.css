@@ -1,0 +1,310 @@
+/* SkillsSection.module.css */
+
+/* ── Outer scroll runway ───────────────────────────────────── */
+.outer {
+  position: relative;
+  width: 100%;
+  height: 600vh;  /* scroll space: enter + unfold + browse + exit */
+  background: #050914;
+}
+
+/* ── Fixed panel ───────────────────────────────────────────── */
+.panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 100;
+}
+
+/* ── Canvas wrapper ────────────────────────────────────────── */
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Section label (top left) ──────────────────────────────── */
+.sectionLabel {
+  position: absolute;
+  top: clamp(1.4rem, 3vh, 2.2rem);
+  left: clamp(1.4rem, 3vw, 2.8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.4s ease;
+}
+.labelEyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.60rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(165, 243, 252, 0.65);
+}
+.labelTitle {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.3rem, 2.8vw, 2.0rem);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(130deg, #fff 0%, #bae6fd 30%, #7dd3fc 60%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 14px rgba(125, 211, 252, 0.70));
+}
+.labelSub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-style: italic;
+  color: rgba(165, 243, 252, 0.48);
+}
+
+/* ── Arm legend (right side) ───────────────────────────────── */
+.armLegend {
+  position: absolute;
+  right: clamp(1.4rem, 3vw, 2.8rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  pointer-events: none;
+  z-index: 20;
+}
+.armLegendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+.armLegendItem.active {
+  opacity: 1.0;
+}
+.armDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #A5F3FC;
+  box-shadow: 0 0 6px #A5F3FC;
+  flex-shrink: 0;
+}
+.armDotActive {
+  box-shadow: 0 0 10px #A5F3FC, 0 0 22px rgba(165, 243, 252, 0.5);
+  transform: scale(1.5);
+}
+.armLegendLabel {
+  font-family: 'Cinzel', serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(186, 230, 253, 0.88);
+  text-shadow: 0 0 8px rgba(125, 211, 252, 0.4);
+}
+
+/* ── Scroll hint ───────────────────────────────────────────── */
+.scrollHint {
+  position: absolute;
+  bottom: clamp(1rem, 2vh, 1.8rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: none;
+  z-index: 20;
+  animation: breathe 3.5s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.2; }
+  50%       { opacity: 0.7; }
+}
+.scrollHint span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.56rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(165, 243, 252, 0.60);
+}
+.scrollLine {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, rgba(165, 243, 252, 0.75), transparent);
+  animation: dropLine 2s ease-in-out infinite;
+}
+@keyframes dropLine {
+  0%   { transform: scaleY(0); transform-origin: top;    opacity: 1; }
+  55%  { transform: scaleY(1); transform-origin: top;    opacity: 1; }
+  100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+}
+
+/* ── Phase label ───────────────────────────────────────────── */
+.phaseLabel {
+  position: absolute;
+  bottom: clamp(3.5rem, 6vh, 5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  font-style: italic;
+  color: rgba(165, 243, 252, 0.55);
+  pointer-events: none;
+  z-index: 20;
+  white-space: nowrap;
+  animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(6px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+
+.navigationHint {
+  position: absolute;
+  left: clamp(1.2rem, 2.8vw, 2.3rem);
+  bottom: clamp(1rem, 2.4vh, 1.8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.navigationHint span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.48rem, 0.8vw, 0.62rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(186, 230, 253, 0.52);
+  text-shadow: 0 0 12px rgba(125, 211, 252, 0.22);
+}
+
+.keyboardGuide {
+  position: absolute;
+  left: clamp(1.2rem, 2.8vw, 2.3rem);
+  bottom: clamp(1rem, 2.4vh, 1.8rem);
+  width: min(26rem, 88vw);
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  background: linear-gradient(145deg, rgba(4, 10, 28, 0.9), rgba(2, 8, 24, 0.82));
+  box-shadow: 0 10px 30px rgba(2, 8, 24, 0.45), 0 0 22px rgba(125, 211, 252, 0.16);
+  z-index: 21;
+}
+
+.guideTitle {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.66rem, 1vw, 0.82rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(224, 242, 254, 0.92);
+}
+
+.keyRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.33rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.68rem, 1.05vw, 0.9rem);
+  color: rgba(186, 230, 253, 0.9);
+  letter-spacing: 0.06em;
+}
+
+.keyCap {
+  min-width: 1.65rem;
+  height: 1.45rem;
+  padding: 0 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(165, 243, 252, 0.55);
+  border-radius: 6px;
+  background: rgba(6, 18, 42, 0.9);
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  color: rgba(224, 242, 254, 0.98);
+  box-shadow: inset 0 -2px 0 rgba(125, 211, 252, 0.18);
+}
+
+.guideActions {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.guideText {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.6rem, 0.9vw, 0.76rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(186, 230, 253, 0.72);
+}
+
+.guideButton {
+  border: 1px solid rgba(125, 211, 252, 0.75);
+  background: linear-gradient(145deg, rgba(10, 32, 62, 0.95), rgba(5, 18, 40, 0.9));
+  color: rgba(224, 242, 254, 0.95);
+  border-radius: 7px;
+  height: 1.85rem;
+  min-width: 3.2rem;
+  padding: 0 0.7rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.guideButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px rgba(125, 211, 252, 0.34);
+}
+
+@media (max-width: 768px) {
+  .navigationHint {
+    max-width: min(90vw, 22rem);
+  }
+
+  .navigationHint span {
+    letter-spacing: 0.16em;
+    line-height: 1.3;
+  }
+
+  .keyboardGuide {
+    width: min(92vw, 24rem);
+    padding: 0.8rem 0.85rem;
+  }
+
+  .keyRow {
+    font-size: 0.74rem;
+  }
+
+  .guideText {
+    letter-spacing: 0.1em;
+  }
+}
+/* ── Dissolve overlay ──────────────────────────────────────── */
+.dissolveOverlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(5, 9, 20, 0) 0%, rgba(5, 9, 20, 0.95) 100%);
+  pointer-events: none;
+  z-index: 30;
+}
